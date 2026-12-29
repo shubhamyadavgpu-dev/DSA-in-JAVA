@@ -1,0 +1,28 @@
+You are given four integers x, fastRate, slowRate, and t, where x is the current level and t is the total available time in minutes.
+
+Advancing from any level p to level p + 1 follows these rules:
+
+It takes fastRate minutes if p < 70.
+It takes slowRate minutes if p >= 70.
+A level is gained only after its full required time has elapsed.
+The level cannot exceed 100.
+Return the maximum level achievable within t minutes.
+
+
+
+class Solution {
+    public int maxLevel(int x, int fastRate, int slowRate, int t) {
+        while (x < 100) {
+            int time = (x < 70) ? fastRate : slowRate;
+
+            if (t < time) {
+                break;
+            }
+
+            t -= time;
+            x++;
+        }
+
+        return x;
+    }
+}
